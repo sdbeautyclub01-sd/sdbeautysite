@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre nosotros | SDBeauty Club, centro estético en Quito</title>
+  <meta name="description" content="Conoce SDBeauty Club: centro de estética integral en Quito con procedimientos especializados, equipos de última tecnología y atención personalizada.">
+  <link rel="canonical" href="https://sdbeautyclub.vercel.app/nosotros">
+  <meta name="theme-color" content="#1d1916">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:site_name" content="SDBeauty Club">
+  <meta property="og:title" content="Sobre nosotros | SDBeauty Club Quito">
+  <meta property="og:description" content="Centro de estética integral en Quito. Conoce nuestra forma de trabajar.">
+  <meta property="og:image" content="https://sdbeautyclub.vercel.app/img/cabina.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sobre nosotros | SDBeauty Club Quito">
+  <meta name="twitter:description" content="Centro de estética integral en Quito.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="nosotros">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" style="background-image:url('img/cabina.webp')">
+      <div class="container page-hero__inner">
+        <div class="page-hero__text">
+          <h1 class="pill-title">Sobre nosotros</h1>
+          <p>Un centro de estética integral en Quito donde la ciencia del cuidado de la piel se encuentra con una atención cálida y cercana.</p>
+        </div>
+        <div class="page-hero__figure"><img src="img/hero.webp" alt=""></div>
+      </div>
+    </section>
+    <div class="hero-logo"><img src="img/logo.webp" alt="Logo SDBeauty Club"></div>
+
+    <section class="section">
+      <div class="container split">
+        <div class="blob-wrap reveal">
+          <div class="blob"></div>
+          <img class="circle circle--a" src="img/pieles-maduras.webp" alt="Tratamiento facial con alta frecuencia" loading="lazy">
+          <img class="circle circle--b" src="img/masaje.webp" alt="Masaje relajante en ambiente cálido" loading="lazy">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Quiénes somos</span>
+          <h2 class="title">SDBeauty Club</h2>
+          <p>Nacimos con una idea sencilla: que cuidarte sea una experiencia profesional y, a la vez, un momento para ti. Trabajamos tratamientos faciales, corporales y depilación láser con protocolos personalizados para cada persona.</p>
+          <p>Cada plan comienza con una valoración gratuita: escuchamos tus objetivos, analizamos tu piel y te recomendamos solo lo que realmente necesitas.</p>
+          <a class="btn btn--primary" data-cta="Hola, quiero agendar mi valoración gratuita">Agendar cita</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <div class="center reveal" style="margin-bottom:60px">
+          <span class="eyebrow">Nuestra esencia</span>
+          <h2 class="title">Lo que nos diferencia</h2>
+        </div>
+        <div class="zigzag" id="zigzag"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container center">
+        <span class="eyebrow">Hacia dónde vamos</span>
+        <h2 class="title">Misión, visión y valores</h2>
+        <div class="cards-3" style="text-align:left">
+          <article class="mvv reveal">
+            <h3>Misión</h3>
+            <p>Ayudar a cada persona a sentirse bien en su piel mediante tratamientos estéticos seguros, personalizados y basados en técnicas profesionales actualizadas.</p>
+          </article>
+          <article class="mvv reveal">
+            <h3>Visión</h3>
+            <p>Ser el centro de estética integral de referencia en Quito por la calidad de nuestros resultados y la confianza que generamos en cada cita.</p>
+          </article>
+          <article class="mvv reveal">
+            <h3>Valores</h3>
+            <ul>
+              <li>Honestidad en cada recomendación</li>
+              <li>Higiene y bioseguridad</li>
+              <li>Formación constante</li>
+              <li>Calidez y respeto</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section data-include="contact"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data.js"></script>
+  <script>
+    // Zigzag de diferenciadores (fotos del catálogo, rota pares)
+    (function () {
+      const photos = [
+        ["img/peeling-quimico.webp", "img/higiene-quimica.webp"],
+        ["img/microneedling.webp", "img/drenaje.webp"],
+        ["img/dermaplaning.webp", "img/peeling-melasma.webp"],
+        ["img/pieles-maduras.webp", "img/glass-skin.webp"],
+        ["img/masaje.webp", "img/cabina.webp"]
+      ];
+      document.getElementById("zigzag").innerHTML = DIFFERENTIATORS.map((d, i) => `
+        <div class="split ${i % 2 ? "split--reverse" : ""}">
+          <div class="reveal">
+            <span class="zigzag__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[d.icon]}</svg></span>
+            <h3 class="title" style="font-size:var(--fs-xl)">${d.title}</h3>
+            <p class="lead">${d.text}</p>
+          </div>
+          <div class="collage reveal">
+            <img src="${photos[i][0]}" alt="" loading="lazy">
+            <img src="${photos[i][1]}" alt="" loading="lazy">
+          </div>
+        </div>`).join("");
+    })();
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

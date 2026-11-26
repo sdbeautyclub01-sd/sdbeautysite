@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios: faciales, corporales y depilación láser en Quito | SDBeauty Club</title>
+  <meta name="description" content="Catálogo completo de SDBeauty Club: limpieza facial, acné, melasma, rejuvenecimiento, reducción de medidas, celulitis y depilación láser en Quito. Precios y valoración gratuita.">
+  <link rel="canonical" href="https://sdbeautyclub.vercel.app/servicios">
+  <meta name="theme-color" content="#1d1916">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:site_name" content="SDBeauty Club">
+  <meta property="og:title" content="Servicios | SDBeauty Club Quito">
+  <meta property="og:description" content="Faciales, corporales y depilación láser en Quito. Conoce precios y agenda tu valoración gratuita.">
+  <meta property="og:image" content="https://sdbeautyclub.vercel.app/img/limpieza-facial.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Servicios | SDBeauty Club Quito">
+  <meta name="twitter:description" content="Faciales, corporales y depilación láser en Quito.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="servicios">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" style="background-image:url('img/peeling-acne.webp')">
+      <div class="container page-hero__inner">
+        <div class="page-hero__text">
+          <h1 class="pill-title">Servicios</h1>
+          <p>Tratamientos estéticos en Quito personalizados para tu piel y tu cuerpo. Todas las valoraciones son gratuitas.</p>
+          <a class="btn btn--gold" data-cta="Hola, quiero saber qué tratamiento es mejor para mí">Agendar cita</a>
+        </div>
+        <div class="page-hero__figure"><img src="img/glass-skin.webp" alt=""></div>
+      </div>
+    </section>
+    <div class="hero-logo"><img src="img/logo.webp" alt="Logo SDBeauty Club"></div>
+
+    <section class="section" style="padding-top:40px">
+      <div class="container">
+        <div class="toolbar" role="search">
+          <div class="chips" id="chips" aria-label="Filtrar por categoría"></div>
+          <label class="search">
+            <span class="sr-only">Buscar tratamiento</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="search" placeholder="Buscar: acné, láser, manchas…" autocomplete="off">
+          </label>
+        </div>
+        <p id="results-count" class="sr-only" aria-live="polite"></p>
+        <div id="catalog"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft" data-include="diff"></section>
+    <section data-include="contact"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

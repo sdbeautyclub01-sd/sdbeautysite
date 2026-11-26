@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Recepción y Cosmiatría | SDBeauty Club</title>
+  <meta name="theme-color" content="#1d1916">
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --adm-bg: #fff8f3;
+      --adm-soft: #f3ede8;
+      --adm-card: #ffffff;
+      --adm-dark: #1d1916;
+      --adm-gold: #b08a4e;
+      --adm-gold-bg: #fdd08d;
+      --adm-gold-text: #8a6630;
+      --adm-border: rgba(176, 138, 78, 0.2);
+      --adm-shadow: 0 8px 24px -10px rgba(29, 25, 22, 0.08);
+    }
+    body.adm-body { background: var(--adm-bg); color: var(--adm-dark); min-height: 100vh; margin: 0; }
+    [hidden] { display: none !important; }
+
+    /* Login */
+    .adm-login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .adm-login { width: min(420px, 100%); background: #fff; border-radius: 20px; padding: 32px 28px; border: 1px solid var(--adm-border); box-shadow: var(--adm-shadow); display: grid; gap: 14px; }
+    .adm-login__brand { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .adm-login__brand img { width: 48px; height: 48px; border-radius: 50%; background: var(--adm-dark); padding: 2px; border: 1.5px solid var(--adm-gold); }
+    .adm-login h1 { font-family: var(--font-serif); font-size: 2rem; margin: 0; line-height: 1.1; }
+    .adm-login button[disabled] { opacity: .5; cursor: not-allowed; }
+
+    /* App Shell */
+    .adm-shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+    .adm-side {
+      background: var(--adm-dark); color: #f6efea; padding: 24px 16px; display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh; z-index: 30;
+    }
+    .adm-brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 18px; }
+    .adm-brand img { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid var(--adm-gold); background: #000; object-fit: cover; }
+    .adm-brand strong { font-size: 1rem; font-weight: 600; color: #fff; }
+    .adm-brand em { font-family: var(--font-serif); font-size: .92rem; color: #cec5c0; }
+    .adm-role-pill { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(176,138,78,.2); color: var(--adm-gold-bg); margin-top: 2px; }
+
+    .adm-nav { display: grid; gap: 6px; }
+    .tab-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      padding: 11px 14px; border-radius: 12px; border: 0; background: transparent;
+      color: #d8c9bd; font-size: .88rem; font-weight: 500; transition: all .18s var(--ease);
+    }
+    .tab-btn svg { width: 18px; height: 18px; flex-shrink: 0; opacity: .85; }
+    .tab-btn:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .tab-btn[aria-selected="true"] { background: var(--adm-gold-bg); color: var(--adm-dark); font-weight: 600; }
+    .tab-btn[aria-selected="true"] svg { opacity: 1; }
+
+    .adm-side__foot { margin-top: auto; display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+    .adm-btn-gold {
+      background: var(--adm-gold-bg); color: var(--adm-dark); border: 0; border-radius: 12px; padding: 11px 14px;
+      font-size: .88rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .adm-btn-gold:hover { filter: brightness(.96); }
+    .adm-btn-logout {
+      background: transparent; color: #cec5c0; border: 0; border-radius: 10px; padding: 9px 12px;
+      font-size: .84rem; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .adm-btn-logout:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+    /* Mobile Header */
+    .adm-mob-top { display: none; background: var(--adm-dark); color: #fff; padding: 10px 16px; position: sticky; top: 0; z-index: 35; }
+    .adm-mob-top__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .adm-mob-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .88rem; white-space: nowrap; }
+    .adm-mob-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--adm-gold); flex-shrink: 0; }
+    .adm-mob-tabs { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; }
+    .adm-mob-tabs::-webkit-scrollbar { display: none; }
+    .adm-mob-tabs .tab-btn { width: auto; white-space: nowrap; padding: 7px 12px; font-size: .8rem; background: rgba(255,255,255,.08); }
+    .adm-mob-tabs .tab-btn[aria-selected="true"] { background: var(--adm-gold-bg); color: var(--adm-dark); }
+
+    /* Main Content */
+    .adm-shell > div, .adm-main, .card-box, .crm-grid > * { min-width: 0; }
+    .adm-main { padding: 26px clamp(16px, 3vw, 36px) 64px; max-width: 1280px; width: 100%; }
+    .adm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 20px; }
+    .adm-eyebrow { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--adm-gold-text); margin-bottom: 4px; }
+    .adm-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 2.6vw, 2.4rem); font-weight: 600; margin: 0; line-height: 1.1; }
+    .adm-sub { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+    .flash { min-height: 1.3em; color: var(--adm-gold-text); font-size: .86rem; margin: 0 0 10px; font-weight: 600; }
+
+    /* KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi { background: var(--adm-card); border-radius: 16px; padding: 18px; border: 1px solid var(--adm-border); box-shadow: var(--adm-shadow); }
+    .kpi--highlight { background: linear-gradient(135deg, #fff3df, #fde6be); border-color: rgba(176,138,78,.35); }
+    .kpi small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .kpi strong { display: block; font-size: 1.65rem; color: var(--adm-dark); margin: 4px 0 2px; line-height: 1.15; }
+    .kpi__sub { font-size: .78rem; color: var(--adm-gold-text); display: block; }
+
+    /* Toolbar / Pills */
+    .adm-toolbar {
+      background: #fff; border-radius: 16px; padding: 12px 14px; border: 1px solid var(--adm-border);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-pill {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--adm-soft);
+      font-size: .78rem; font-weight: 500; color: var(--ink); transition: all .15s;
+    }
+    .filter-pill[aria-pressed="true"] { background: var(--adm-dark); color: #fff; border-color: var(--adm-dark); }
+    .adm-search { font: inherit; font-size: .85rem; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--adm-soft); min-width: 230px; }
+    .adm-search:focus { outline: none; border-color: var(--adm-gold); background: #fff; }
+
+    /* Cards & Tables */
+    .card-box { background: #fff; border-radius: 16px; box-shadow: var(--adm-shadow); padding: 20px; border: 1px solid var(--adm-border); }
+    .agenda-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .agenda-card { background: #fff; border-radius: 16px; padding: 18px; border: 1px solid var(--adm-border); box-shadow: var(--adm-shadow); display: grid; gap: 12px; }
+    .agenda-card__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .agenda-time { font-size: .78rem; font-weight: 600; color: var(--adm-dark); background: var(--adm-soft); padding: 4px 10px; border-radius: 999px; }
+    .prog-track { height: 6px; border-radius: 999px; background: var(--adm-soft); overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--adm-gold), var(--adm-dark)); border-radius: 999px; }
+
+    .badge-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .badge-ok { background: #e8f5ee; color: #1d6b42; }
+    .badge-due { background: #fde8c4; color: #7a4c0b; }
+    .badge-warn { background: #ffdad6; color: #93000a; }
+    .badge-neutral { background: var(--adm-soft); color: var(--muted); }
+
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: #f5e2c0; color: var(--adm-gold-text);
+      font-size: .78rem; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .client-cell { display: flex; align-items: center; gap: 10px; }
+
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: var(--adm-shadow); border: 1px solid var(--adm-border); max-width: 100%; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 780px; }
+    .admin-table--compact { min-width: 0; }
+    .admin-table--compact th, .admin-table--compact td { padding: 10px 8px; }
+    .admin-table th, .admin-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    .admin-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #faf4ef; }
+    .admin-table small { display: block; color: var(--muted); font-size: .76rem; }
+    .admin-table select, .admin-table input { font: inherit; font-size: .78rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .empty-row { text-align: center; color: var(--muted); padding: 36px 12px; }
+    .btn--sm { padding: 7px 12px; font-size: .78rem; border-radius: 10px; }
+    .btn--soft { background: var(--adm-soft); color: var(--adm-dark); border: 1px solid transparent; }
+    .btn--soft:hover { background: #e8dfd8; }
+
+    .stock-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .stock-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: var(--adm-soft); font-weight: 600; display: grid; place-items: center; padding: 0; }
+    .stock-btn:hover { background: var(--line); }
+
+    /* Searchable Combobox */
+    .combo { position: relative; }
+    .combo__input { width: 100%; }
+    .combo__menu {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50;
+      background: #fff; border: 1px solid var(--adm-border); border-radius: 12px;
+      box-shadow: 0 12px 28px -8px rgba(29,25,22,.22); max-height: 220px; overflow-y: auto; display: grid; padding: 4px;
+    }
+    .combo__opt {
+      text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 8px;
+      font-size: .82rem; color: var(--adm-dark); display: grid; gap: 2px;
+    }
+    .combo__opt:hover, .combo__opt:focus { background: var(--adm-soft); outline: none; }
+    .combo__opt small { color: var(--muted); font-size: .74rem; }
+    .combo__empty { padding: 10px; font-size: .8rem; color: var(--muted); text-align: center; }
+
+    /* CRM Charts */
+    .crm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .bar-list { display: grid; gap: 12px; }
+    .bar-row { display: grid; gap: 5px; font-size: .82rem; }
+    .bar-row__top { display: flex; justify-content: space-between; gap: 8px; }
+    .bar-track { height: 9px; border-radius: 999px; background: var(--adm-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--adm-gold-bg), var(--adm-gold)); transition: width .35s var(--ease); }
+
+    .col-chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; height: 180px; padding-top: 16px; }
+    .col-bar { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .col-bar__track { width: 100%; max-width: 52px; flex: 1; background: var(--adm-soft); border-radius: 12px; display: flex; align-items: flex-end; overflow: hidden; }
+    .col-bar__fill { width: 100%; background: var(--adm-gold-bg); border-radius: 12px; transition: height .35s var(--ease); }
+    .col-bar--peak .col-bar__fill { background: var(--adm-dark); }
+    .col-bar__val { font-size: 11px; font-weight: 600; color: var(--adm-dark); }
+    .col-bar__lbl { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.15; }
+
+    /* Slide-over Drawer (Ficha de Cliente) & Modals */
+    dialog.adm-drawer {
+      margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(520px, 100vw);
+      border: 0; padding: 0; background: #fff; color: var(--adm-dark); box-shadow: -12px 0 40px rgba(29,25,22,.2);
+    }
+    dialog.adm-drawer::backdrop, dialog.admin-modal::backdrop { background: rgba(29,25,22,.55); backdrop-filter: blur(2px); }
+    dialog.admin-modal {
+      border: 0; border-radius: 20px; padding: 0; width: min(680px, 94vw); max-height: 90vh;
+      box-shadow: var(--shadow-lg); background: #fff; color: var(--adm-dark);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px;
+      background: var(--adm-dark); color: #fff; position: sticky; top: 0; z-index: 2;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+    .modal-close { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 999px; padding: 5px 12px; font-size: .78rem; }
+    .modal-body { padding: 20px; display: grid; gap: 18px; }
+    .modal-section { background: #faf4ef; border: 1px solid var(--adm-border); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+    .modal-section h3 { margin: 0; font-size: .92rem; text-transform: uppercase; letter-spacing: .05em; color: var(--adm-gold-text); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; align-items: end; }
+    .field, .field input, .field select, .field textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+    /* Calendar & Slots */
+    .cal-box { background: #fff; border-radius: 16px; padding: 18px; border: 1px solid var(--adm-border); box-shadow: var(--adm-shadow); margin-bottom: 18px; display: grid; gap: 14px; }
+    .cal-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .cal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .cal-nav input[type="date"] { font: inherit; font-size: .82rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--adm-soft); }
+    .cal-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .slot-btn {
+      text-align: left; border-radius: 12px; padding: 9px 11px; border: 1px solid var(--line);
+      display: grid; gap: 2px; font-size: .78rem; transition: transform .15s, box-shadow .15s;
+    }
+    .slot-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -4px rgba(29,25,22,.15); }
+    .slot-btn.is-free { background: #f2faf5; border-color: #bfe3cc; color: #175835; }
+    .slot-btn.is-busy { background: #fff4e3; border-color: rgba(176,138,78,.45); color: var(--adm-dark); }
+    .slot-btn strong { font-size: .84rem; display: flex; justify-content: space-between; gap: 6px; }
+    .slot-btn small { font-size: .72rem; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+    .slot-chip { padding: 5px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; border: 1px solid var(--line); background: #fff; }
+    .slot-chip.is-free { border-color: #bfe3cc; color: #175835; background: #f2faf5; }
+    .slot-chip.is-busy { border-color: #e6d3b5; color: #9c8878; background: #faf4ef; text-decoration: line-through; cursor: not-allowed; }
+    .slot-chip.is-selected { background: var(--adm-dark); color: #fff; border-color: var(--adm-dark); }
+
+    /* Web Leads Inbox & Treatments */
+    .inbox-box { background: linear-gradient(135deg, #fff6e8, #fff); border: 1px solid rgba(176,138,78,.4); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; display: grid; gap: 12px; }
+    .inbox-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+    .inbox-card { background: #fff; border: 1px solid var(--adm-border); border-radius: 12px; padding: 12px; display: grid; gap: 8px; font-size: .82rem; }
+    .trt-list { display: grid; gap: 8px; }
+    .trt-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; display: grid; gap: 6px; font-size: .82rem; }
+    .trt-item__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ses-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ses-pill { padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; background: #fff; border: 1px solid var(--line); color: var(--muted); }
+    .ses-pill.is-done { background: var(--adm-dark); color: #fff; border-color: var(--adm-dark); }
+    .ses-pill.is-next { background: var(--adm-gold-bg); color: var(--adm-dark); border-color: var(--adm-gold); }
+    .bal-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .bal-box { background: #fff; border-radius: 12px; padding: 10px 12px; border: 1px solid var(--line); }
+    .bal-box--due { background: #fde8c4; border-color: rgba(176,138,78,.4); }
+    .bal-box small { display: block; font-size: 11px; color: var(--muted); }
+    .bal-box strong { font-size: 1.1rem; }
+    .timeline { display: grid; gap: 8px; max-height: 240px; overflow-y: auto; }
+    .timeline-item { background: #fff; border-radius: 12px; padding: 10px 12px; border: 1px solid var(--line); font-size: .8rem; }
+    .timeline-item__head { display: flex; justify-content: space-between; gap: 8px; color: var(--adm-gold-text); font-weight: 600; margin-bottom: 4px; }
+    .finance-split { display: grid; gap: 18px; }
+
+    @media (max-width: 1120px) {
+      .crm-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .adm-shell { grid-template-columns: 1fr; }
+      .adm-side { display: none; }
+      .adm-mob-top { display: block; }
+    }
+    @media (max-width: 760px) {
+      .adm-toolbar { flex-direction: column; align-items: stretch; }
+      .adm-search { min-width: 0; width: 100%; }
+      .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .agenda-grid { grid-template-columns: 1fr; }
+      .col-chart { gap: 6px; height: 156px; }
+      .admin-table { min-width: 0; }
+      .admin-table thead { display: none; }
+      .admin-table tbody { display: grid; gap: 10px; }
+      .admin-table tr {
+        display: grid; gap: 6px; padding: 14px; border: 1px solid var(--adm-border);
+        border-radius: 14px; background: #fff;
+      }
+      .admin-table td {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        padding: 4px 0; border: 0; text-align: right;
+      }
+      .admin-table td::before {
+        content: attr(data-label); font-size: 11px; font-weight: 600; text-transform: uppercase;
+        letter-spacing: .04em; color: var(--muted); text-align: left; flex-shrink: 0;
+      }
+      .admin-table td[data-label="Cliente"],
+      .admin-table td[data-label="Clienta"],
+      .admin-table td[data-label="Producto"] { text-align: left; }
+      .admin-table .empty-row { display: block; text-align: center; padding: 24px 12px; }
+      .admin-table .empty-row::before { content: none; }
+    }
+    @media (max-width: 440px) {
+      .bal-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="adm-body">
+  <!-- LOGIN -->
+  <section id="login" class="adm-login-wrap" aria-labelledby="login-title">
+    <div class="adm-login">
+      <div class="adm-login__brand">
+        <img src="img/logo.webp" alt="Logo SDBeauty Club">
+        <div>
+          <h1 id="login-title">SDBeauty Club</h1>
+          <small style="color:var(--muted)">Recepción, Cosmiatría y CRM</small>
+        </div>
+      </div>
+      <form id="login-form" style="display:grid;gap:12px" novalidate>
+        <label class="field">Correo
+          <input name="email" type="email" required autocomplete="username">
+        </label>
+        <label class="field">Contraseña
+          <input name="password" type="password" required autocomplete="current-password">
+        </label>
+        <button class="btn btn--primary" type="submit">Entrar al panel</button>
+        <p id="login-msg" class="flash" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <div id="panel" class="adm-shell" hidden>
+    <!-- Sidebar Desktop -->
+    <aside class="adm-side" aria-label="Navegación principal">
+      <div class="adm-brand">
+        <img src="img/logo.webp" alt="Logo SDBeauty Club">
+        <strong>SDBeauty Club</strong>
+        <em>Clínica Estética · Quito</em>
+        <span class="adm-role-pill">Recepción y Cosmiatría</span>
+      </div>
+
+      <nav class="adm-nav" role="tablist" aria-label="Vistas del panel">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="agenda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Agenda y Citas</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="clients">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Clientes y Bitácora</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="finance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span>Finanzas y Cobros</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          <span>Inventario y Ventas</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="crm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Dashboard CRM</span>
+        </button>
+      </nav>
+
+      <div class="adm-side__foot">
+        <button class="adm-btn-gold" id="open-new-client" type="button">+ Nuevo cliente</button>
+        <button class="adm-btn-logout" id="logout" type="button">Salir</button>
+      </div>
+    </aside>
+
+    <div>
+      <!-- Topbar Mobile -->
+      <header class="adm-mob-top">
+        <div class="adm-mob-top__row">
+          <div class="adm-mob-brand">
+            <img src="img/logo.webp" alt="">
+            <span>Recepción · SDBeauty</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="adm-btn-gold" id="open-new-client-mob" type="button" style="padding:6px 10px;font-size:.78rem;white-space:nowrap">+ Nuevo</button>
+            <button class="adm-btn-logout" id="logout-mob" type="button" style="padding:6px 10px;font-size:.78rem;border:1px solid rgba(255,255,255,.2)">Salir</button>
+          </div>
+        </div>
+        <div class="adm-mob-tabs" role="tablist" aria-label="Vistas móvil">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="agenda">Agenda</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="clients">Clientes</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="finance">Finanzas</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="inventory">Inventario</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="crm">CRM</button>
+        </div>
+      </header>
+
+      <main class="adm-main">
+        <p class="flash" id="admin-msg" role="status"></p>
+
+        <!-- VISTA 1: AGENDA -->
+        <section id="view-agenda" role="tabpanel">
+          <div class="adm-head">
+            <div>
+              <span class="adm-eyebrow">Agenda y citas · Control diario</span>
+              <h1 class="adm-title" id="agenda-date-title">Agenda de citas</h1>
+            </div>
+            <button class="btn btn--primary btn--sm" id="agenda-quick-new" type="button">+ Agendar cita rápida</button>
+          </div>
+
+          <div class="kpi-grid" id="agenda-kpis"></div>
+
+          <!-- Solicitudes recientes del formulario web -->
+          <div class="inbox-box" id="web-leads-box" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <strong style="font-size:.95rem">Solicitudes nuevas desde el sitio web</strong>
+                <small style="display:block;color:var(--muted)">Clientas que llenaron el formulario de valoración gratuita.</small>
+              </div>
+              <span class="badge-pill badge-due" id="web-leads-count">0 nuevas</span>
+            </div>
+            <div class="inbox-list" id="web-leads-list"></div>
+          </div>
+
+          <!-- Calendario de disponibilidad en el inicio de Admin -->
+          <div class="cal-box" id="agenda-calendar">
+            <div class="cal-head">
+              <div>
+                <span class="adm-eyebrow" style="margin-bottom:2px">Calendario de horarios</span>
+                <strong id="cal-day-label" style="font-size:1.05rem">Disponibilidad del día</strong>
+              </div>
+              <div class="cal-nav">
+                <button class="filter-pill" type="button" id="cal-prev" aria-label="Día anterior">‹</button>
+                <input type="date" id="cal-date" aria-label="Seleccionar fecha">
+                <button class="filter-pill" type="button" id="cal-next" aria-label="Día siguiente">›</button>
+                <button class="filter-pill" type="button" id="cal-today">Hoy</button>
+                <button class="filter-pill" type="button" id="cal-tomorrow">Mañana</button>
+              </div>
+            </div>
+            <div class="cal-slots" id="cal-slots"></div>
+          </div>
+
+          <div class="adm-toolbar">
+            <div class="pill-row" id="agenda-filters">
+              <button class="filter-pill" type="button" data-ag-filter="all" aria-pressed="true">Todas</button>
+              <button class="filter-pill" type="button" data-ag-filter="agendado" aria-pressed="false">Agendadas</button>
+              <button class="filter-pill" type="button" data-ag-filter="atendido" aria-pressed="false">Atendidas</button>
+              <button class="filter-pill" type="button" data-ag-filter="due" aria-pressed="false">Por cobrar</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <input class="adm-search" id="agenda-q" type="search" placeholder="Buscar clienta o tratamiento...">
+              <button class="btn btn--soft btn--sm" id="refresh-agenda" type="button">Actualizar</button>
+            </div>
+          </div>
+
+          <div class="agenda-grid" id="agenda-list"></div>
+        </section>
+
+        <!-- VISTA 2: CLIENTES Y BITÁCORA -->
+        <section id="view-clients" role="tabpanel" hidden>
+          <div class="adm-head">
+            <div>
+              <span class="adm-eyebrow">Directorio clínico</span>
+              <h1 class="adm-title">Clientes y bitácora</h1>
+              <p class="adm-sub">Seguimiento de pacientes, sesiones, cobros y evolución.</p>
+            </div>
+            <button class="btn btn--soft btn--sm" id="refresh" type="button">Actualizar</button>
+          </div>
+
+          <div class="adm-toolbar">
+            <div class="pill-row" id="client-pills"></div>
+            <input class="adm-search" id="q" type="search" placeholder="Buscar nombre, número o tratamiento">
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">Clientes, citas, cobros y bitácora</caption>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Tratamiento</th>
+                  <th>Estado</th>
+                  <th>Cita</th>
+                  <th>Cobros / Saldo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VISTA 3: FINANZAS -->
+        <section id="view-finance" role="tabpanel" hidden>
+          <div class="adm-head">
+            <div>
+              <span class="adm-eyebrow">Tesorería &amp; caja · Quito</span>
+              <h1 class="adm-title">Finanzas y Cobros</h1>
+              <p class="adm-sub">Control diario de ingresos, abonos y saldos pendientes.</p>
+            </div>
+            <button class="btn btn--primary btn--sm" id="open-quick-pay" type="button">+ Registrar cobro / abono</button>
+          </div>
+
+          <div class="kpi-grid" id="finance-kpis"></div>
+
+          <div class="finance-split">
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:1.05rem">Clientas con saldo pendiente</h2>
+              <div class="table-wrap" style="box-shadow:none;border:0">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Clienta</th>
+                      <th>Tratamiento</th>
+                      <th>Total</th>
+                      <th>Abonado</th>
+                      <th>Saldo</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pending-rows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:1.05rem">Historial de cobros recientes</h2>
+              <div class="table-wrap" style="box-shadow:none;border:0">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Clienta</th>
+                      <th>Tipo</th>
+                      <th>Método</th>
+                      <th>Nota</th>
+                      <th>Monto</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payment-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 4: INVENTARIO Y VENTAS -->
+        <section id="view-inventory" role="tabpanel" hidden>
+          <div class="adm-head">
+            <div>
+              <span class="adm-eyebrow">Control de botica &amp; retail</span>
+              <h1 class="adm-title">Inventario y Ventas</h1>
+              <p class="adm-sub">Gestión de stock, alertas de reposición y ventas directas.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn--soft btn--sm" id="open-new-product" type="button">+ Nuevo producto</button>
+              <button class="btn btn--primary btn--sm" id="open-product-sale" type="button">+ Registrar venta</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="inv-kpis"></div>
+
+          <div class="adm-toolbar">
+            <div class="pill-row" id="inv-pills">
+              <button class="filter-pill" type="button" data-inv-filter="all" aria-pressed="true">Todos</button>
+              <button class="filter-pill" type="button" data-inv-filter="low" aria-pressed="false">Stock bajo</button>
+              <button class="filter-pill" type="button" data-inv-filter="skincare" aria-pressed="false">Skincare</button>
+              <button class="filter-pill" type="button" data-inv-filter="corporal" aria-pressed="false">Corporal</button>
+              <button class="filter-pill" type="button" data-inv-filter="cabina" aria-pressed="false">Insumos</button>
+            </div>
+            <input class="adm-search" id="inv-q" type="search" placeholder="Buscar producto o SKU...">
+          </div>
+
+          <div class="finance-split">
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:1.05rem">Productos en inventario</h2>
+              <div class="table-wrap" style="box-shadow:none;border:0">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Producto + SKU</th>
+                      <th>Categoría</th>
+                      <th>Stock</th>
+                      <th>Costo</th>
+                      <th>Precio venta</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-rows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:1.05rem">Registro de ventas de productos</h2>
+              <div class="table-wrap" style="box-shadow:none;border:0">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Producto</th>
+                      <th>Clienta</th>
+                      <th>Cant.</th>
+                      <th>Método</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sale-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 5: DASHBOARD CRM -->
+        <section id="view-crm" role="tabpanel" hidden>
+          <div class="adm-head">
+            <div>
+              <span class="adm-eyebrow">Inteligencia comercial · Quito</span>
+              <h1 class="adm-title">Dashboard CRM</h1>
+              <p class="adm-sub">Días pico, servicios más rentables, horarios demandados y clientas top.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="crm-kpis"></div>
+
+          <div class="crm-grid">
+            <div class="card-box">
+              <span class="adm-eyebrow">01 / Rendimiento semanal</span>
+              <h2 style="margin:0 0 14px;font-size:1.15rem">Días con más ventas</h2>
+              <div class="bar-list" id="crm-days"></div>
+            </div>
+
+            <div class="card-box">
+              <span class="adm-eyebrow">02 / Mix de tratamientos</span>
+              <h2 style="margin:0 0 14px;font-size:1.15rem">Servicios más vendidos</h2>
+              <div class="bar-list" id="crm-services"></div>
+            </div>
+
+            <div class="card-box">
+              <span class="adm-eyebrow">03 / Ocupación</span>
+              <h2 style="margin:0 0 10px;font-size:1.15rem">Horarios más demandados</h2>
+              <div class="col-chart" id="crm-hours"></div>
+            </div>
+
+            <div class="card-box">
+              <span class="adm-eyebrow">04 / Fidelización</span>
+              <h2 style="margin:0 0 14px;font-size:1.15rem">Clientas top</h2>
+              <div class="table-wrap" style="box-shadow:none;border:0">
+                <table class="admin-table admin-table--compact">
+                  <thead>
+                    <tr>
+                      <th>Clienta</th>
+                      <th>Consumo</th>
+                      <th>Saldo</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="crm-top-clients"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- DRAWER: FICHA DE CLIENTA (BITÁCORA + COBROS) -->
+  <dialog class="adm-drawer" id="client-modal" aria-labelledby="cm-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="cm-title">Ficha de clienta</h2>
+        <small id="cm-sub" style="color:#d8c9bd"></small>
+      </div>
+      <button class="modal-close" type="button" data-close-modal="client-modal">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3>1. Tratamientos del cliente</h3>
+          <button class="btn btn--soft btn--sm" type="button" id="cm-toggle-add-trt">+ Agregar tratamiento</button>
+        </div>
+        <div class="trt-list" id="cm-treatments-list"></div>
+        <form id="cm-add-trt-form" class="form-row" hidden style="padding-top:8px;border-top:1px solid var(--line)">
+          <label class="field" style="grid-column:1 / -1">Tratamiento
+            <div class="combo" id="combo-cm-trt">
+              <input type="text" class="combo__input" placeholder="Escribe para buscar tratamiento..." autocomplete="off" required>
+              <input type="hidden" name="service_name" id="cm-trt-name" value="">
+              <div class="combo__menu" hidden></div>
+            </div>
+          </label>
+          <label class="field">Monto total ($)
+            <input name="total_amount" type="number" step="0.01" min="0" value="0" required>
+          </label>
+          <label class="field">Sesiones
+            <input name="sessions_total" type="number" min="1" value="1" required>
+          </label>
+          <div>
+            <button class="btn btn--primary btn--sm" type="submit" style="width:100%">Guardar tratamiento</button>
+          </div>
+        </form>
+        <div class="bal-strip" id="cm-balance-summary"></div>
+      </div>
+
+      <div class="modal-section">
+        <h3>2. Agendar siguiente cita / tratamiento</h3>
+        <form id="cm-next-appt-form" class="form-row">
+          <label class="field" style="grid-column:1 / -1">Tratamiento a agendar
+            <select name="treatment_name" id="cm-next-trt"></select>
+          </label>
+          <label class="field">Fecha
+            <input name="date" type="date" id="cm-next-date" required>
+          </label>
+          <label class="field">Hora
+            <input name="time" type="time" id="cm-next-time" required value="10:00">
+          </label>
+          <div style="grid-column:1 / -1">
+            <small style="display:block;color:var(--muted);margin-bottom:6px">Horarios del día (clic para elegir disponible):</small>
+            <div class="slot-picker" id="cm-next-slots"></div>
+          </div>
+          <div style="grid-column:1 / -1">
+            <button class="btn btn--primary btn--sm" type="submit" style="width:100%">Confirmar siguiente cita</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-section">
+        <h3>3. Cobros y abonos</h3>
+        <form id="cm-pay-form" class="form-row">
+          <label class="field">Monto ($)
+            <input name="amount" type="number" step="0.01" min="0.01" required placeholder="40.00">
+          </label>
+          <label class="field">Tipo
+            <select name="kind">
+              <option value="abono">Abono</option>
+              <option value="pago_total">Pago total</option>
+              <option value="sesion">Por sesión</option>
+              <option value="saldo">Liquidación saldo</option>
+            </select>
+          </label>
+          <label class="field">Método
+            <select name="method">
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="tarjeta">Tarjeta</option>
+            </select>
+          </label>
+          <label class="field">Nota
+            <input name="note" maxlength="300" placeholder="Ej. Sesión 2">
+          </label>
+          <div style="grid-column:1 / -1">
+            <button class="btn btn--primary btn--sm" type="submit" style="width:100%">Registrar cobro</button>
+          </div>
+        </form>
+        <div class="timeline" id="cm-payments-list"></div>
+      </div>
+
+      <div class="modal-section">
+        <h3>4. Bitácora clínica e historial</h3>
+        <form id="cm-log-form" class="form-row">
+          <label class="field" style="grid-column:1 / -1">Tratamiento
+            <select name="treatment_name" id="cm-log-trt"></select>
+          </label>
+          <label class="field">Tipo
+            <select name="entry_type">
+              <option value="valoracion">Valoración</option>
+              <option value="sesion">Sesión realizada</option>
+              <option value="seguimiento">Seguimiento</option>
+              <option value="nota">Nota</option>
+            </select>
+          </label>
+          <label class="field">Nº sesión
+            <input name="session_num" type="number" min="1" placeholder="Ej. 2">
+          </label>
+          <label class="field" style="grid-column:1 / -1">Observaciones
+            <textarea name="summary" rows="2" maxlength="1000" required placeholder="Escribir nueva observación clínica..."></textarea>
+          </label>
+          <div style="grid-column:1 / -1">
+            <button class="adm-btn-gold" type="submit" style="width:100%">+ Agregar observación</button>
+          </div>
+        </form>
+        <div class="timeline" id="cm-logs-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: NUEVO CLIENTE -->
+  <dialog class="admin-modal" id="new-client-modal" aria-labelledby="nc-title">
+    <div class="modal-head">
+      <h2 id="nc-title">Nuevo cliente en recepción</h2>
+      <button class="modal-close" type="button" data-close-modal="new-client-modal">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <form id="nc-form" class="modal-section">
+        <div class="form-row">
+          <label class="field">Nombre completo
+            <input name="name" required minlength="2" maxlength="120" placeholder="Ej. Camila Vera">
+          </label>
+          <label class="field">WhatsApp
+            <input name="phone" required minlength="7" maxlength="25" placeholder="099 123 4567">
+          </label>
+          <label class="field">Tratamiento
+            <div class="combo" id="combo-nc-service">
+              <input type="text" class="combo__input" placeholder="Escribe para buscar tratamiento..." autocomplete="off">
+              <input type="hidden" name="service" id="nc-service" value="">
+              <div class="combo__menu" hidden></div>
+            </div>
+          </label>
+          <label class="field">Estado inicial
+            <select name="status">
+              <option value="agendado">Agendado</option>
+              <option value="atendido">Atendido</option>
+              <option value="nuevo">Nuevo</option>
+              <option value="contactado">Contactado</option>
+            </select>
+          </label>
+          <label class="field">Fecha y hora de cita
+            <input name="appointment_at" id="nc-appt" type="datetime-local">
+          </label>
+          <div style="grid-column:1 / -1">
+            <small style="display:block;color:var(--muted);margin-bottom:6px">Horarios disponibles del día (clic para asignar):</small>
+            <div class="slot-picker" id="nc-slots"></div>
+          </div>
+          <label class="field">Monto total acordado ($)
+            <input name="total_amount" type="number" step="0.01" min="0" value="0">
+          </label>
+          <label class="field">Sesiones totales
+            <input name="sessions_total" type="number" min="1" value="1">
+          </label>
+          <label class="field">Abono inicial ($)
+            <input name="initial_payment" type="number" step="0.01" min="0" value="0">
+          </label>
+          <label class="field">Método
+            <select name="method">
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="tarjeta">Tarjeta</option>
+            </select>
+          </label>
+        </div>
+        <div><button class="btn btn--primary" type="submit">Guardar cliente</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL: COBRO RÁPIDO -->
+  <dialog class="admin-modal" id="quick-pay-modal" aria-labelledby="qp-title">
+    <div class="modal-head">
+      <h2 id="qp-title">Registrar cobro / abono</h2>
+      <button class="modal-close" type="button" data-close-modal="quick-pay-modal">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <form id="qp-form" class="modal-section">
+        <div class="form-row">
+          <label class="field" style="grid-column:1 / -1">Clienta
+            <div class="combo" id="combo-qp-lead">
+              <input type="text" class="combo__input" placeholder="Escribe nombre o teléfono de la clienta..." autocomplete="off" required>
+              <input type="hidden" name="lead_id" id="qp-lead" value="">
+              <div class="combo__menu" hidden></div>
+            </div>
+          </label>
+          <label class="field">Monto ($)
+            <input name="amount" type="number" step="0.01" min="0.01" required>
+          </label>
+          <label class="field">Tipo
+            <select name="kind">
+              <option value="abono">Abono</option>
+              <option value="pago_total">Pago total</option>
+              <option value="sesion">Por sesión</option>
+              <option value="saldo">Liquidación de saldo</option>
+            </select>
+          </label>
+          <label class="field">Método
+            <select name="method">
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="tarjeta">Tarjeta</option>
+            </select>
+          </label>
+          <label class="field" style="grid-column:1 / -1">Nota (opcional)
+            <input name="note" maxlength="300" placeholder="Ej. Segundo abono del paquete">
+          </label>
+        </div>
+        <div><button class="btn btn--primary" type="submit">Registrar cobro</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL: NUEVO / EDITAR PRODUCTO -->
+  <dialog class="admin-modal" id="new-product-modal" aria-labelledby="np-title">
+    <div class="modal-head">
+      <h2 id="np-title">Nuevo producto en inventario</h2>
+      <button class="modal-close" type="button" data-close-modal="new-product-modal">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <form id="np-form" class="modal-section">
+        <input type="hidden" name="id" value="">
+        <div class="form-row">
+          <label class="field">Nombre del producto
+            <input name="name" required minlength="2" maxlength="120" placeholder="Ej. Protector solar toque seco SPF 50">
+          </label>
+          <label class="field">Categoría
+            <select name="category">
+              <option value="skincare">Skincare</option>
+              <option value="corporal">Corporal</option>
+              <option value="cabina">Insumo de cabina</option>
+              <option value="otro">Otro</option>
+            </select>
+          </label>
+          <label class="field">SKU / Código
+            <input name="sku" maxlength="40" placeholder="SK-001">
+          </label>
+          <label class="field">Stock
+            <input name="stock" type="number" min="0" value="10" required>
+          </label>
+          <label class="field">Stock mínimo
+            <input name="min_stock" type="number" min="0" value="3" required>
+          </label>
+          <label class="field">Costo ($)
+            <input name="cost_price" type="number" step="0.01" min="0" value="0" required>
+          </label>
+          <label class="field">Precio de venta ($)
+            <input name="sale_price" type="number" step="0.01" min="0" value="0" required>
+          </label>
+        </div>
+        <div><button class="btn btn--primary" type="submit">Guardar producto</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL: REGISTRAR VENTA DE PRODUCTO -->
+  <dialog class="admin-modal" id="product-sale-modal" aria-labelledby="ps-title">
+    <div class="modal-head">
+      <h2 id="ps-title">Registrar venta de producto</h2>
+      <button class="modal-close" type="button" data-close-modal="product-sale-modal">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <form id="ps-form" class="modal-section">
+        <div class="form-row">
+          <label class="field" style="grid-column:1 / -1">Producto
+            <div class="combo" id="combo-ps-product">
+              <input type="text" class="combo__input" placeholder="Escribe nombre o SKU del producto..." autocomplete="off" required>
+              <input type="hidden" name="product_id" id="ps-product" value="">
+              <div class="combo__menu" hidden></div>
+            </div>
+          </label>
+          <label class="field">Cantidad
+            <input name="qty" type="number" min="1" value="1" required>
+          </label>
+          <label class="field">Precio unitario ($)
+            <input name="unit_price" type="number" step="0.01" min="0" required>
+          </label>
+          <label class="field">Método de pago
+            <select name="method">
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="tarjeta">Tarjeta</option>
+            </select>
+          </label>
+          <label class="field" style="grid-column:1 / -1">Clienta (opcional)
+            <div class="combo" id="combo-ps-lead">
+              <input type="text" class="combo__input" placeholder="Escribe para buscar clienta (o deja vacío)..." autocomplete="off">
+              <input type="hidden" name="lead_id" id="ps-lead" value="">
+              <div class="combo__menu" hidden></div>
+            </div>
+          </label>
+          <label class="field" style="grid-column:1 / -1">Nota (opcional)
+            <input name="note" maxlength="300" placeholder="Ej. Recomendado tras limpieza facial">
+          </label>
+        </div>
+        <div id="ps-total-preview" style="font-size:.92rem;font-weight:600;color:var(--adm-gold-text)">Total: $0.00</div>
+        <div><button class="btn btn--primary" type="submit">Confirmar venta</button></div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
