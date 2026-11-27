@@ -177,6 +177,20 @@ button { font: inherit; cursor: pointer; }
 .circle--b { width: 46%; aspect-ratio: 1; bottom: 4%; right: 2%; }
 .blob-img { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: cover; border-radius: 50%; border: 6px solid #fff; box-shadow: var(--shadow-lg); }
 
+/* Efecto 3D pop-out para las especialistas */
+#specialist .blob-wrap::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: 8%; aspect-ratio: 1; z-index: 1;
+  border-radius: 50%; border: 6px solid #fff; box-shadow: var(--shadow-lg);
+  background: radial-gradient(circle at 50% 35%, #fff8f3 0%, #f3e4d7 68%, #e2c5ab 100%);
+}
+#specialist .blob-img {
+  inset: auto 12% 8%; width: 76%; height: 94%; z-index: 2;
+  object-fit: contain; object-position: bottom center;
+  border: 6px solid transparent; border-top-width: 0; box-shadow: none; background: transparent;
+  border-radius: 0 0 999px 999px;
+  filter: drop-shadow(0 14px 18px rgba(29,25,22,.22));
+}
+
 /* ---------- Acordeón ---------- */
 .watermark { position: relative; overflow: hidden; }
 .watermark::after {
