@@ -92,7 +92,7 @@ const SERVICES = [
   /* ---------- LIMPIEZAS ---------- */
   {
     slug: "limpieza-facial-profunda", category: "limpiezas", name: "Limpieza facial profunda", icon: "face",
-    image: "img/limpieza-facial.webp", featured: true,
+    image: "img/pieles-maduras.webp", featured: true,
     shortDesc: "Desobstruye poros y deja la piel luminosa y suave. Ideal para pieles sin acné activo.",
     benefits: ["Poros más limpios y menos visibles", "Piel más luminosa y suave al tacto", "Mejor absorción de tus productos en casa", "Textura más uniforme", "Sensación de frescura inmediata"],
     includes: ["Valoración de tu tipo de piel", "Doble higienización", "Exfoliación", "Peeling ultrasónico", "Mascarilla según necesidad", "Hidratación y protección solar"],
@@ -100,7 +100,7 @@ const SERVICES = [
   },
   {
     slug: "limpieza-pieles-maduras", category: "limpiezas", name: "Limpieza facial para pieles maduras", icon: "sparkle",
-    image: "img/pieles-maduras.webp", featured: false,
+    image: "img/limpieza-facial.webp", featured: false,
     shortDesc: "Limpieza profunda + diatermia para estimular colágeno con efecto lifting.",
     benefits: ["Estimula colágeno y elastina", "Efecto tensor y lifting visible", "Piel más firme y luminosa", "Hidratación profunda", "Mejora la textura de la piel"],
     includes: ["Higienización y exfoliación", "Extracción suave", "Diatermia (radiofrecuencia facial)", "Masaje facial reafirmante", "Mascarilla nutritiva", "Hidratación y protección solar"],
@@ -134,11 +134,11 @@ const SERVICES = [
   },
   {
     slug: "microneedling-cicatrices", category: "acne", name: "Microneedling para cicatrices de acné", icon: "needle",
-    image: "img/microneedling.webp", featured: true,
+    image: "img/microneedling-cicatrices.webp", featured: true,
     beforeAfter: null,
     shortDesc: "Inducción de colágeno con microagujas para mejorar cicatrices atróficas o pigmentadas.",
     benefits: ["Estimula colágeno de forma natural", "Mejora cicatrices atróficas (hundidas)", "Atenúa marcas pigmentadas", "Afina la textura de la piel", "Resultados progresivos sesión a sesión"],
-    includes: ["Valoración de cicatrices", "Higienización y anestésico tópico", "Microneedling con dermapen", "Activos regeneradores", "Mascarilla calmante y protección solar"],
+    includes: ["Valoración de cicatrices", "Higienización", "Microneedling con dermapen", "Activos regeneradores", "Mascarilla calmante y protección solar"],
     duration: "2 horas", priceFrom: 45
   },
 
@@ -157,7 +157,7 @@ const SERVICES = [
     image: "img/microneedling-melasma.webp", featured: false,
     shortDesc: "Introduce activos despigmentantes para frenar la producción de melanina.",
     benefits: ["Mayor penetración de activos", "Ayuda a frenar la melanogénesis", "Unifica el tono", "Mejora la textura"],
-    includes: ["Higienización", "Microneedling superficial", "Cóctel despigmentante", "Calmante y protección solar"],
+    includes: ["Higienización", "Microneedling superficial", "Cóctel despigmentante", "Luz LED y protección solar"],
     duration: "1 h 45 min", priceFrom: 38
   },
   {
@@ -193,7 +193,7 @@ const SERVICES = [
     image: "img/mesoterapia.webp", featured: false,
     shortDesc: "Activos elegidos según tu piel, incluido PRP. Ideal para flacidez facial.",
     benefits: ["Mejora la flacidez", "Hidrata y nutre en profundidad", "Activos personalizados", "Opción con plasma rico en plaquetas (PRP)", "Piel más firme y descansada"],
-    includes: ["Valoración", "Higienización y anestésico tópico", "Mesoterapia con activos seleccionados", "Calmante y protección solar"],
+    includes: ["Valoración", "Higienización", "Mesoterapia con activos seleccionados", "Luz LED y protección solar"],
     duration: "1 h 30 min", priceFrom: 45
   },
 
@@ -235,17 +235,17 @@ const SERVICES = [
     beforeAfter: null,
     shortDesc: "Mejora visiblemente la celulitis y elimina la sensación de piernas hinchadas.",
     benefits: ["Mejora la apariencia de la celulitis", "Estimula el drenaje linfático", "Reduce la retención de líquidos", "Piernas más ligeras", "Piel más lisa y firme"],
-    includes: ["Valoración", "Cavitación", "Radiofrecuencia", "Vacumterapia", "Drenaje linfático"],
+    includes: ["Valoración", "Maderoterapia", "Radiofrecuencia", "Vacumterapia", "Drenaje linfático"],
     packFrom: "Paquetes desde 4 sesiones",
     sessions: "Paquetes desde 4 sesiones · 2 sesiones por semana",
     prices: [{ label: "4 sesiones", value: "consultar" }, { label: "6 sesiones", value: 150 }, { label: "8 sesiones", value: 200 }, { label: "10 sesiones", value: 240 }]
   },
   {
     slug: "reduccion-estrias", category: "corporales", name: "Reducción de estrías", icon: "needle",
-    image: "img/estrias.webp", featured: false,
+    image: "img/reduccion-estrias.webp", featured: false,
     shortDesc: "Estimula colágeno en la zona y mejora la apariencia de las estrías entre un 60 % y 70 %.",
     benefits: ["Estimula colágeno en la zona", "Mejora textura y color de la estría", "Resultados progresivos", "Piel más uniforme"],
-    includes: ["Valoración de la zona", "Microneedling corporal", "Activos regeneradores", "Calmante"],
+    includes: ["Valoración de la zona", "Microneedling corporal", "Activos regeneradores", "Alta frecuencia"],
     duration: "40 min", priceFrom: 45
   },
   {
@@ -276,10 +276,10 @@ const SERVICES = [
   /* ---------- LÁSER ---------- */
   {
     slug: "depilacion-laser-mujeres", category: "laser", name: "Depilación láser mujeres", icon: "laser",
-    image: "img/laser-mujeres.webp", featured: true,
+    image: "img/depilacion-laser-mujeres.webp", featured: true,
     shortDesc: "Láser de 4 diodos: reduce entre un 20 % y 30 % del vello desde la primera sesión.",
     benefits: ["Resultados desde la primera sesión", "Tecnología de 4 diodos", "Apto para varias zonas del cuerpo", "Menos vellos encarnados", "Piel más suave y uniforme"],
-    includes: ["Valoración de piel y vello", "Preparación de la zona", "Sesión con láser diodo y enfriamiento", "Calmante post-sesión"],
+    includes: ["Valoración de piel y vello", "Preparación de la zona", "Sesión con láser diodo y enfriamiento", "Principio activo calmante post-sesión"],
     sessions: "Precio por 1 sesión / paquete de 6 sesiones",
     prices: [
       { label: "Axilas", value: "22 / 110" }, { label: "Bikini sencillo", value: "22 / 110" }, { label: "Bikini completo", value: "35 / 180" },
@@ -291,10 +291,10 @@ const SERVICES = [
   },
   {
     slug: "depilacion-laser-hombres", category: "laser", name: "Depilación láser hombres", icon: "laser",
-    image: "img/brazos.webp", featured: false,
+    image: "img/depilacion-laser-hombres.webp", featured: false,
     shortDesc: "Láser de 4 diodos para barba, espalda, piernas y más, con resultados desde la primera sesión.",
     benefits: ["Resultados desde la primera sesión", "Ideal para barba y foliculitis", "Tecnología de 4 diodos", "Menos irritación por afeitado"],
-    includes: ["Valoración de piel y vello", "Preparación de la zona", "Sesión con láser diodo y enfriamiento", "Calmante post-sesión"],
+    includes: ["Valoración de piel y vello", "Preparación de la zona", "Sesión con láser diodo y enfriamiento", "Principio activo calmante post-sesión"],
     sessions: "Precio por 1 sesión / paquete de 6 sesiones",
     prices: [
       { label: "Axilas", value: "27 / 135" }, { label: "Rostro", value: "30 / 150" }, { label: "Brazos", value: "45 / 225" },

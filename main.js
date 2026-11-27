@@ -551,7 +551,6 @@
       method: "POST",
       headers: {
         apikey: SUPABASE.anonKey,
-        Authorization: `Bearer ${SUPABASE.anonKey}`,
         "Content-Type": "application/json",
         Prefer: "return=minimal"
       },

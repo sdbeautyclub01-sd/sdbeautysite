@@ -872,10 +872,16 @@
       const res = await fetch(`${SUPABASE.url}/auth/v1/token?grant_type=password`, {
         method: "POST",
         headers: { apikey: SUPABASE.anonKey, "Content-Type": "application/json" },
-        body: JSON.stringify({ email: fd.get("email"), password: fd.get("password") })
+        body: JSON.stringify({ email: String(fd.get("email") || "").trim(), password: fd.get("password") })
       });
       if (!res.ok) {
-        $loginMsg.textContent = "Correo o contraseña incorrectos.";
+        const err = await res.json().catch(() => ({}));
+        const code = err.error_code || err.msg || err.error_description || "";
+        $loginMsg.textContent = /not_confirmed|confirm/i.test(code)
+          ? "Falta confirmar el correo del usuario en Supabase (Authentication → Users → Auto Confirm)."
+          : /provider/i.test(code)
+            ? "El proveedor Email está desactivado en Supabase Auth."
+            : "Correo o contraseña incorrectos.";
         return;
       }
       token = (await res.json()).access_token;
