@@ -69,6 +69,8 @@
   let agendaFilter = "all";
   let clientFilter = "all";
   let invFilter = "all";
+  let leadsRange = "month";
+  let leadsSource = "all";
   const localDateKey = (d = new Date()) => {
     const dt = new Date(d);
     return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
@@ -700,8 +702,89 @@
       : `<tr><td class="empty-row" colspan="4">Sin datos todavía.</td></tr>`;
   }
 
+  /* ---------- Render Leads (Día / Semana / Mes + Origen) ---------- */
+  function leadOriginType(source) {
+    const s = String(source || "").toLowerCase();
+    if (s.includes("links")) return "links";
+    if (s.includes("recepcion")) return "recepcion";
+    return "web";
+  }
+
+  function inLeadRange(iso, range) {
+    if (range === "all") return true;
+    const d = new Date(iso);
+    const now = new Date();
+    const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (range === "day") return d >= startToday;
+    if (range === "week") {
+      const dayOfWeek = (now.getDay() + 6) % 7; // Lunes = 0
+      const startWeek = new Date(startToday);
+      startWeek.setDate(startToday.getDate() - dayOfWeek);
+      return d >= startWeek;
+    }
+    if (range === "month") return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    return true;
+  }
+
+  function getFilteredLeads() {
+    const q = norm($("#leads-q")?.value.trim() || "");
+    return leads.filter((l) => {
+      if (!inLeadRange(l.created_at, leadsRange)) return false;
+      const orig = leadOriginType(l.source);
+      if (leadsSource !== "all" && orig !== leadsSource) return false;
+      if (q && !norm(`${l.name} ${l.phone} ${l.email || ""} ${l.service || ""} ${l.message || ""}`).includes(q)) return false;
+      return true;
+    });
+  }
+
+  function renderLeads() {
+    const inRange = leads.filter((l) => inLeadRange(l.created_at, leadsRange));
+    const linksCount = inRange.filter((l) => leadOriginType(l.source) === "links").length;
+    const webCount = inRange.filter((l) => leadOriginType(l.source) === "web").length;
+    const converted = inRange.filter((l) => ["agendado", "atendido"].includes(l.status)).length;
+    const rate = inRange.length ? Math.round((converted / inRange.length) * 100) : 0;
+
+    $("#leads-kpis").innerHTML = `
+      <div class="kpi"><small>Total leads</small><strong>${inRange.length}</strong><span class="kpi__sub">En el rango seleccionado</span></div>
+      <div class="kpi kpi--highlight"><small>Vía Link in Bio</small><strong>${linksCount}</strong><span class="kpi__sub">Captados desde /links</span></div>
+      <div class="kpi"><small>Directo Sitio Web</small><strong>${webCount}</strong><span class="kpi__sub">Formularios del sitio</span></div>
+      <div class="kpi"><small>Convertidos a cita</small><strong>${rate}%</strong><span class="kpi__sub">${converted} agendados o atendidos</span></div>
+    `;
+
+    const list = getFilteredLeads();
+    const originBadge = (src) => {
+      const t = leadOriginType(src);
+      if (t === "links") return `<span class="badge-pill badge-due">Link in Bio</span>`;
+      if (t === "recepcion") return `<span class="badge-pill badge-neutral">Recepción</span>`;
+      return `<span class="badge-pill badge-ok">Sitio web</span>`;
+    };
+    const statusLabel = (st) => (STATUSES.find(([v]) => v === st)?.[1] || st);
+
+    $("#leads-rows").innerHTML = list.length
+      ? list.map((l) => `
+        <tr>
+          <td data-label="Fecha">${fmtDate(l.created_at, { day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit" })}</td>
+          <td data-label="Origen">${originBadge(l.source)}<small>${esc(l.source)}</small></td>
+          <td data-label="Contacto">
+            <strong>${esc(l.name)}</strong>
+            <small>${esc(l.phone)}${l.email ? ` · ${esc(l.email)}` : ""}</small>
+          </td>
+          <td data-label="Interés">
+            ${esc(l.service || "Asesoría general")}
+            ${l.message ? `<small style="font-style:italic">“${esc(l.message)}”</small>` : ""}
+          </td>
+          <td data-label="Estado"><span class="badge-pill badge-neutral">${esc(statusLabel(l.status))}</span></td>
+          <td data-label="Acciones" style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn--soft btn--sm" type="button" data-open-client="${esc(l.id)}">Ficha</button>
+            ${l.phone && l.phone !== "Por correo" ? `<a class="btn btn--primary btn--sm" href="${waHref(l, "primer")}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+          </td>
+        </tr>`).join("")
+      : `<tr><td class="empty-row" colspan="6">No hay leads en este rango o filtro.</td></tr>`;
+  }
+
   function renderAll() {
     renderAgenda();
+    renderLeads();
     renderClients();
     renderFinance();
     renderInventory();
@@ -830,7 +913,7 @@
     btn.addEventListener("click", () => {
       const target = btn.dataset.tab;
       $$(".tab-btn").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === target));
-      ["agenda", "clients", "finance", "inventory", "crm"].forEach((t) => ($(`#view-${t}`).hidden = t !== target));
+      ["agenda", "leads", "clients", "finance", "inventory", "crm"].forEach((t) => ($(`#view-${t}`).hidden = t !== target));
     });
   });
 
@@ -900,6 +983,41 @@
   $("#refresh-agenda").addEventListener("click", load);
   $("#agenda-q").addEventListener("input", renderAgenda);
   $("#q").addEventListener("input", renderClients);
+  $("#leads-q").addEventListener("input", renderLeads);
+
+  $("#leads-range-pills").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lead-range]");
+    if (!b) return;
+    leadsRange = b.dataset.leadRange;
+    $$("[data-lead-range]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    renderLeads();
+  });
+
+  $("#leads-source-pills").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lead-src]");
+    if (!b) return;
+    leadsSource = b.dataset.leadSrc;
+    $$("[data-lead-src]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    renderLeads();
+  });
+
+  $("#export-leads-csv").addEventListener("click", () => {
+    const rows = getFilteredLeads();
+    if (!rows.length) { flash("No hay leads para exportar en este filtro."); return; }
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["Fecha", "Origen", "Nombre", "WhatsApp", "Correo", "Tratamiento", "Estado", "Mensaje"];
+    const csv = [header.map(cell).join(","), ...rows.map((l) => [
+      fmtDate(l.created_at, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
+      leadOriginType(l.source) === "links" ? "Link in Bio" : leadOriginType(l.source) === "recepcion" ? "Recepción" : "Sitio web",
+      l.name, l.phone, l.email || "", l.service || "", l.status, l.message || ""
+    ].map(cell).join(","))].join("\r\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `sdbeauty-leads-${leadsRange}-${localDateKey()}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
 
   $("#agenda-filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-ag-filter]");

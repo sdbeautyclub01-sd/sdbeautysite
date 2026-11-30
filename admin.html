@@ -324,6 +324,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           <span>Agenda y Citas</span>
         </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span>Leads</span>
+        </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="clients">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>Clientes y Bitácora</span>
@@ -363,6 +367,7 @@
         </div>
         <div class="adm-mob-tabs" role="tablist" aria-label="Vistas móvil">
           <button class="tab-btn" role="tab" aria-selected="true" data-tab="agenda">Agenda</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="leads">Leads</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="clients">Clientes</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="finance">Finanzas</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="inventory">Inventario</button>
@@ -429,6 +434,55 @@
           </div>
 
           <div class="agenda-grid" id="agenda-list"></div>
+        </section>
+
+        <!-- VISTA 1B: LEADS (LINK IN BIO Y SITIO WEB) -->
+        <section id="view-leads" role="tabpanel" hidden>
+          <div class="adm-head">
+            <div>
+              <span class="adm-eyebrow">Captación · Link in Bio y Sitio Web</span>
+              <h1 class="adm-title">Leads</h1>
+              <p class="adm-sub">Prospectos recopilados por día, semana o mes desde /links y el formulario web.</p>
+            </div>
+            <button class="btn btn--soft btn--sm" id="export-leads-csv" type="button">Exportar CSV</button>
+          </div>
+
+          <div class="kpi-grid" id="leads-kpis"></div>
+
+          <div class="adm-toolbar">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <div class="pill-row" id="leads-range-pills" aria-label="Rango de fechas">
+                <button class="filter-pill" type="button" data-lead-range="day" aria-pressed="false">Hoy</button>
+                <button class="filter-pill" type="button" data-lead-range="week" aria-pressed="false">Esta semana</button>
+                <button class="filter-pill" type="button" data-lead-range="month" aria-pressed="true">Este mes</button>
+                <button class="filter-pill" type="button" data-lead-range="all" aria-pressed="false">Todos</button>
+              </div>
+              <div class="pill-row" id="leads-source-pills" aria-label="Origen del lead">
+                <button class="filter-pill" type="button" data-lead-src="all" aria-pressed="true">Todos los orígenes</button>
+                <button class="filter-pill" type="button" data-lead-src="links" aria-pressed="false">Link in Bio</button>
+                <button class="filter-pill" type="button" data-lead-src="web" aria-pressed="false">Sitio web</button>
+                <button class="filter-pill" type="button" data-lead-src="recepcion" aria-pressed="false">Recepción</button>
+              </div>
+            </div>
+            <input class="adm-search" id="leads-q" type="search" placeholder="Buscar nombre, teléfono, correo...">
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">Listado de leads por fecha y origen</caption>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Origen</th>
+                  <th>Nombre y contacto</th>
+                  <th>Tratamiento / Consulta</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="leads-rows"></tbody>
+            </table>
+          </div>
         </section>
 
         <!-- VISTA 2: CLIENTES Y BITÁCORA -->
