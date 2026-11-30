@@ -36,6 +36,26 @@
       </div>
     </header>
 
+    <section class="bio-gate" id="bio-gate" aria-label="Registro rápido" hidden>
+      <h2 class="bio-gate__title">¡Bienvenida! Recibe tu valoración gratuita</h2>
+      <p class="bio-gate__sub">Déjanos tu nombre y WhatsApp o correo para atenderte mejor y ver nuestros enlaces.</p>
+      <form class="bio-gate__form" id="bio-gate-form" novalidate>
+        <label class="field">Nombre
+          <input name="name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Tu nombre">
+        </label>
+        <label class="field">WhatsApp o correo
+          <input name="contact" required maxlength="150" autocomplete="tel" placeholder="099 123 4567 o tu@correo.com">
+        </label>
+        <div class="hp" aria-hidden="true">
+          <label>No llenar este campo <input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="bio-gate__status" id="bio-gate-status" role="alert"></p>
+        <button class="bio-gate__submit" type="submit">Continuar a los enlaces →</button>
+      </form>
+      <button class="bio-gate__skip" id="bio-skip" type="button">Solo quiero ver los enlaces</button>
+    </section>
+
+    <div id="bio-content">
     <section aria-label="Acción principal">
       <a class="bio-cta" id="bio-wa-cta" href="#" target="_blank" rel="noopener">
         <div class="bio-cta__left">
@@ -190,6 +210,7 @@
       <p class="bio-footer__city">SDBeauty Club · Quito, Ecuador</p>
       <p class="bio-footer__tag">Belleza integral &amp; bienestar</p>
     </footer>
+    </div>
   </main>
 
   <script src="data.js"></script>

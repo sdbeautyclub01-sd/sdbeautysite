@@ -531,3 +531,28 @@ button { font: inherit; cursor: pointer; }
 .bio-social svg { width: 17px; height: 17px; }
 .bio-footer__city { margin: 0; font-size: 11px; font-weight: 500; color: #4d4540; }
 .bio-footer__tag { margin: 2px 0 0; font-size: 9.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #7e756f; }
+
+.bio-gate {
+  background: #fff; border-radius: 18px; padding: 22px 18px; margin-bottom: 20px;
+  border: 1px solid rgba(176,138,78,.28); box-shadow: 0 10px 28px -10px rgba(29,25,22,.12);
+  display: grid; gap: 14px; text-align: left;
+}
+.bio-gate__title { font-size: 18px; font-weight: 600; margin: 0; color: #1e1b18; text-align: center; }
+.bio-gate__sub { font-size: 13px; color: #4d4540; margin: 0; text-align: center; line-height: 1.45; }
+.bio-gate__form { display: grid; gap: 12px; }
+.bio-gate__submit {
+  width: 100%; min-height: 50px; border-radius: 12px; border: 0;
+  background: var(--brand-dark); color: #fff; font: inherit; font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform .18s var(--ease), opacity .18s;
+}
+.bio-gate__submit:hover { opacity: .94; }
+.bio-gate__submit:active { transform: scale(.98); }
+.bio-gate__submit:disabled { opacity: .6; cursor: wait; }
+.bio-gate__status { margin: 0; font-size: 12px; color: #93000a; text-align: center; min-height: 1.2em; }
+.bio-gate__skip {
+  background: none; border: 0; padding: 4px; color: var(--brand-text); font: inherit;
+  font-size: 12.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px;
+  justify-self: center;
+}
+[hidden] { display: none !important; }

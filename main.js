@@ -133,6 +133,63 @@
     setHref("#bio-ig", BUSINESS.social.instagram);
     setHref("#bio-wa", waLink());
     setHref("#bio-mail", `mailto:${BUSINESS.email}`);
+
+    const gate = $("#bio-gate");
+    const content = $("#bio-content");
+    const form = $("#bio-gate-form");
+    const skip = $("#bio-skip");
+    if (!gate || !content || !form) return;
+
+    const unlock = () => { gate.hidden = true; content.hidden = false; };
+    const isUnlocked = localStorage.getItem("sdbeauty_bio_lead") === "1" || sessionStorage.getItem("sdbeauty_bio_skip") === "1";
+    if (isUnlocked) {
+      unlock();
+    } else {
+      gate.hidden = false;
+      content.hidden = true;
+    }
+
+    if (skip) {
+      skip.addEventListener("click", () => {
+        sessionStorage.setItem("sdbeauty_bio_skip", "1");
+        unlock();
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = $("#bio-gate-status");
+      const btn = $('button[type="submit"]', form);
+      const d = Object.fromEntries(new FormData(form));
+      if (d.website) return;
+
+      const name = String(d.name || "").trim();
+      const contact = String(d.contact || "").trim();
+      const isEmail = contact.includes("@");
+      const validContact = isEmail ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) : contact.replace(/\D/g, "").length >= 7;
+
+      if (name.length < 2 || !validContact) {
+        status.textContent = "Ingresa tu nombre y un WhatsApp o correo válido.";
+        return;
+      }
+
+      status.textContent = "";
+      btn.disabled = true;
+      const lead = {
+        name,
+        phone: isEmail ? "Por correo" : contact.slice(0, 25),
+        email: isEmail ? contact.slice(0, 150) : null,
+        service: null,
+        message: null,
+        source: "links.html"
+      };
+
+      Promise.allSettled([saveLead(lead), sendLeadEmail(lead)]).then(() => {
+        localStorage.setItem("sdbeauty_bio_lead", "1");
+        btn.disabled = false;
+        unlock();
+      });
+    });
   }
 
   /* ---------- Componentes reutilizables ---------- */
