@@ -158,7 +158,7 @@ const SERVICES = [
     shortDesc: "Introduce activos despigmentantes para frenar la producción de melanina.",
     benefits: ["Mayor penetración de activos", "Ayuda a frenar la melanogénesis", "Unifica el tono", "Mejora la textura"],
     includes: ["Higienización", "Microneedling superficial", "Cóctel despigmentante", "Luz LED y protección solar"],
-    duration: "1 h 45 min", priceFrom: 38
+    duration: "1 h 45 min", priceFrom: 45
   },
   {
     slug: "peeling-melasma", category: "manchas", name: "Peeling para melasma", icon: "sun",
@@ -167,7 +167,7 @@ const SERVICES = [
     shortDesc: "Exfolia las capas pigmentadas, mejora la textura y atenúa el melasma.",
     benefits: ["Atenúa manchas de forma progresiva", "Mejora la textura", "Piel más luminosa", "Potencia tu rutina despigmentante en casa"],
     includes: ["Preparación de la piel", "Peeling despigmentante", "Neutralización", "Mascarilla calmante", "Protección solar"],
-    duration: "1 h 30 min", priceFrom: 45
+    duration: "1 h 30 min", priceFrom: 38
   },
 
   /* ---------- REJUVENECIMIENTO ---------- */
@@ -186,7 +186,7 @@ const SERVICES = [
     shortDesc: "Facial con PDRN que aporta soporte estructural, hidrata y deja efecto piel de cristal.",
     benefits: ["Hidratación intensa", "Efecto piel de cristal", "Repara y fortalece el tejido", "Estimula la producción de colágeno", "Luminosidad inmediata"],
     includes: ["Higienización y exfoliación", "Vehiculización de PDRN", "Masaje facial", "Mascarilla hidratante", "Protección solar"],
-    duration: "1 h 45 min", priceFrom: 40
+    duration: "1 h 45 min", priceFrom: 45
   },
   {
     slug: "mesoterapia-facial", category: "rejuvenecimiento", name: "Mesoterapia facial", icon: "needle",
@@ -194,7 +194,7 @@ const SERVICES = [
     shortDesc: "Activos elegidos según tu piel, incluido PRP. Ideal para flacidez facial.",
     benefits: ["Mejora la flacidez", "Hidrata y nutre en profundidad", "Activos personalizados", "Opción con plasma rico en plaquetas (PRP)", "Piel más firme y descansada"],
     includes: ["Valoración", "Higienización", "Mesoterapia con activos seleccionados", "Luz LED y protección solar"],
-    duration: "1 h 30 min", priceFrom: 45
+    duration: "1 h 30 min", priceFrom: 40
   },
 
   /* ---------- CORPORALES ---------- */
@@ -236,9 +236,9 @@ const SERVICES = [
     shortDesc: "Mejora visiblemente la celulitis y elimina la sensación de piernas hinchadas.",
     benefits: ["Mejora la apariencia de la celulitis", "Estimula el drenaje linfático", "Reduce la retención de líquidos", "Piernas más ligeras", "Piel más lisa y firme"],
     includes: ["Valoración", "Maderoterapia", "Radiofrecuencia", "Vacumterapia", "Drenaje linfático"],
-    packFrom: "Paquetes desde 4 sesiones",
-    sessions: "Paquetes desde 4 sesiones · 2 sesiones por semana",
-    prices: [{ label: "4 sesiones", value: "consultar" }, { label: "6 sesiones", value: 150 }, { label: "8 sesiones", value: 200 }, { label: "10 sesiones", value: 240 }]
+    packFrom: "Paquetes desde 6 sesiones",
+    sessions: "Paquetes desde 6 sesiones · 2 sesiones por semana",
+    prices: [{ label: "6 sesiones", value: 150 }, { label: "8 sesiones", value: 200 }, { label: "10 sesiones", value: 240 }]
   },
   {
     slug: "reduccion-estrias", category: "corporales", name: "Reducción de estrías", icon: "needle",
