@@ -1,7 +1,7 @@
 /* =========================================================
    SDBeauty Club — panel de recepción, agenda, cobros y bitácora
    Requiere data.js. Usa Supabase Auth + REST con RLS (ver supabase.sql).
-   El token vive solo en memoria: al recargar hay que volver a ingresar.
+   La sesión se mantiene en sessionStorage al recargar y se borra al salir.
    ========================================================= */
 (function () {
   "use strict";
@@ -165,9 +165,40 @@
     return `<span class="badge-pill badge-neutral">Valoración</span>`;
   }
 
+  const SESSION_KEY = "sdbeauty_admin_session";
+  let refreshToken = null;
+
+  function saveSession(data) {
+    token = data?.access_token || null;
+    refreshToken = data?.refresh_token || null;
+    if (token) {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ access_token: token, refresh_token: refreshToken }));
+    }
+  }
+
+  function clearSession() {
+    token = null;
+    refreshToken = null;
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  async function refreshSession() {
+    if (!refreshToken) return false;
+    try {
+      const res = await fetch(`${SUPABASE.url}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST",
+        headers: { apikey: SUPABASE.anonKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: refreshToken })
+      });
+      if (!res.ok) return false;
+      saveSession(await res.json());
+      return Boolean(token);
+    } catch { return false; }
+  }
+
   /* ---------- Sesión ---------- */
   function showLogin(message = "") {
-    token = null;
+    clearSession();
     leads = [];
     treatments = [];
     payments = [];
@@ -194,11 +225,12 @@
   }
 
   /* ---------- API ---------- */
-  async function api(path, { method = "GET", body, prefer } = {}) {
+  async function api(path, { method = "GET", body, prefer } = {}, retried = false) {
     const headers = { apikey: SUPABASE.anonKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
     if (prefer) headers.Prefer = prefer;
     const res = await fetch(`${SUPABASE.url}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
     if (res.status === 401) {
+      if (!retried && await refreshSession()) return api(path, { method, body, prefer }, true);
       showLogin("Tu sesión expiró. Vuelve a ingresar.");
       throw new Error("401");
     }
@@ -967,7 +999,7 @@
             : "Correo o contraseña incorrectos.";
         return;
       }
-      token = (await res.json()).access_token;
+      saveSession(await res.json());
       e.target.reset();
       $loginMsg.textContent = "";
       showPanel();
@@ -1457,4 +1489,16 @@
       renderAll();
     } catch { flash("No se pudo registrar la venta."); }
   });
+  /* Restaurar sesión tras recargar la página */
+  if (SUPABASE_READY) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+      if (saved?.access_token) {
+        token = saved.access_token;
+        refreshToken = saved.refresh_token || null;
+        showPanel();
+        load();
+      }
+    } catch { clearSession(); }
+  }
 })();
