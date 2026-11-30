@@ -347,6 +347,7 @@
       </nav>
 
       <div class="adm-side__foot">
+        <button class="adm-btn-logout" id="enable-notifs" type="button" style="border:1px solid rgba(255,255,255,.16)">🔔 Activar recordatorios</button>
         <button class="adm-btn-gold" id="open-new-client" type="button">+ Nuevo cliente</button>
         <button class="adm-btn-logout" id="logout" type="button">Salir</button>
       </div>
@@ -361,6 +362,7 @@
             <span>Recepción · SDBeauty</span>
           </div>
           <div style="display:flex;gap:6px">
+            <button class="adm-btn-logout" id="enable-notifs-mob" type="button" style="padding:6px 8px;font-size:.78rem;border:1px solid rgba(255,255,255,.2)" aria-label="Activar recordatorios">🔔</button>
             <button class="adm-btn-gold" id="open-new-client-mob" type="button" style="padding:6px 10px;font-size:.78rem;white-space:nowrap">+ Nuevo</button>
             <button class="adm-btn-logout" id="logout-mob" type="button" style="padding:6px 10px;font-size:.78rem;border:1px solid rgba(255,255,255,.2)">Salir</button>
           </div>
@@ -389,6 +391,18 @@
           </div>
 
           <div class="kpi-grid" id="agenda-kpis"></div>
+
+          <!-- Recordatorios próximos (8h o menos / mañana) -->
+          <div class="inbox-box" id="reminders-box" hidden style="background:linear-gradient(135deg,#f2faf5,#fff);border-color:#bfe3cc">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <strong style="font-size:.95rem">Recordatorios de citas próximas</strong>
+                <small style="display:block;color:var(--muted)">Citas en las próximas 8 horas o programadas para mañana.</small>
+              </div>
+              <span class="badge-pill badge-ok" id="reminders-count">0 alertas</span>
+            </div>
+            <div class="inbox-list" id="reminders-list"></div>
+          </div>
 
           <!-- Solicitudes recientes del formulario web -->
           <div class="inbox-box" id="web-leads-box" hidden>

@@ -370,6 +370,7 @@
 
     renderWebLeads();
     renderCalendar();
+    checkReminders(false);
 
     const allScheduled = leads
       .filter((l) => l.appointment_at && !["cancelado", "no_asistio"].includes(l.status))
@@ -1489,6 +1490,112 @@
       renderAll();
     } catch { flash("No se pudo registrar la venta."); }
   });
+  /* ---------- Recordatorios y Notificaciones (8h / mañana) ---------- */
+  function syncNotifButtons() {
+    const ok = "Notification" in window;
+    const perm = ok ? Notification.permission : "denied";
+    const desk = $("#enable-notifs"), mob = $("#enable-notifs-mob");
+    if (desk) {
+      desk.textContent = !ok ? "🔕 No compatible" : perm === "granted" ? "🔔 Recordatorios activos" : perm === "denied" ? "🔕 Notifs bloqueadas" : "🔔 Activar recordatorios";
+    }
+    if (mob) {
+      mob.textContent = perm === "granted" ? "🔔✓" : perm === "denied" ? "🔕" : "🔔";
+    }
+  }
+
+  function checkReminders(manual = false) {
+    const now = new Date();
+    const curHour = now.getHours();
+    const NOTIF_HOURS = [7, 12, 17];
+    const inHourWindow = NOTIF_HOURS.includes(curHour);
+    const alerts = [];
+
+    leads.forEach((l) => {
+      if (!l.appointment_at || ["cancelado", "no_asistio", "atendido"].includes(l.status)) return;
+      const diffHours = (new Date(l.appointment_at) - now) / 3600000;
+      const timeStr = fmtDate(l.appointment_at, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      if (diffHours > 0 && diffHours <= 8) {
+        const hrs = Math.max(1, Math.round(diffHours));
+        alerts.push({
+          key: `8h_${localDateKey(now)}_${curHour}_${l.id}_${l.appointment_at}`,
+          notifyNow: inHourWindow || manual,
+          lead: l,
+          title: `¡Cita en ${hrs} hora${hrs === 1 ? "" : "s"}!`,
+          body: `${l.name} — ${l.service || "Cita"} (${timeStr})`,
+          badge: `En ${hrs}h`
+        });
+      } else if (diffHours > 8 && diffHours <= 24) {
+        alerts.push({
+          key: `24h_${l.id}_${l.appointment_at}`,
+          notifyNow: true,
+          lead: l,
+          title: "¡Cita mañana!",
+          body: `${l.name} — ${l.service || "Cita"} (${timeStr})`,
+          badge: "En 24h"
+        });
+      }
+    });
+
+    const box = $("#reminders-box");
+    if (box) {
+      box.hidden = alerts.length === 0;
+      if (alerts.length) {
+        $("#reminders-count").textContent = `${alerts.length} alerta${alerts.length === 1 ? "" : "s"}`;
+        $("#reminders-list").innerHTML = alerts.map((a) => `
+          <article class="inbox-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+              <strong>${esc(a.title)}</strong>
+              <span class="badge-pill badge-ok">${esc(a.badge)}</span>
+            </div>
+            <div style="color:var(--muted)">${esc(a.body)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+              <button class="btn btn--soft btn--sm" type="button" data-open-client="${esc(a.lead.id)}">Ver ficha</button>
+              <a class="btn btn--primary btn--sm" href="${waHref(a.lead, "recordatorio")}" target="_blank" rel="noopener">Recordar por WA</a>
+            </div>
+          </article>`).join("");
+      }
+    }
+
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    let sent = {};
+    try { sent = JSON.parse(localStorage.getItem("sdbeauty_notifs_sent") || "{}"); } catch {}
+    let fired = 0;
+    alerts.forEach((a) => {
+      if (!a.notifyNow || sent[a.key]) return;
+      new Notification(a.title, { body: a.body, icon: "img/logo.webp", tag: a.key });
+      sent[a.key] = Date.now();
+      fired += 1;
+    });
+    if (fired) {
+      try { localStorage.setItem("sdbeauty_notifs_sent", JSON.stringify(sent)); } catch {}
+    } else if (manual) {
+      new Notification("Recordatorios SDBeauty activos", {
+        body: "Avisos a las 07:00, 12:00 y 17:00 (citas ≤ 8h) y 24h antes.",
+        icon: "img/logo.webp",
+        tag: "sdbeauty-test"
+      });
+    }
+  }
+
+  async function requestReminders() {
+    if (!("Notification" in window)) {
+      flash("Este navegador no soporta notificaciones.");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    syncNotifButtons();
+    if (perm === "granted") {
+      flash("Recordatorios activados");
+      checkReminders(true);
+    } else {
+      flash("Permiso de notificaciones denegado en el navegador.");
+    }
+  }
+  $("#enable-notifs")?.addEventListener("click", requestReminders);
+  $("#enable-notifs-mob")?.addEventListener("click", requestReminders);
+  syncNotifButtons();
+  setInterval(() => { if (token) checkReminders(false); }, 60 * 1000);
+
   /* Restaurar sesión tras recargar la página */
   if (SUPABASE_READY) {
     try {
